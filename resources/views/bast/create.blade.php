@@ -188,39 +188,56 @@
 
             <!-- DOKUMENTASI -->
             <fieldset class="border-t-2 border-gray-300 pt-8 mt-12 print:hidden">
-                <legend class="text-xl font-bold text-gray-800 px-4 uppercase bg-gray-100 rounded">Dokumentasi Pekerjaan</legend>
-                <p class="text-sm text-gray-500 mb-4">Tambahkan baris sebanyak yang diperlukan untuk foto Before & After.</p>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                    <legend class="text-xl font-bold text-gray-800 px-4 uppercase bg-gray-100 rounded inline-block">
+                        Dokumentasi Pekerjaan (Opsional)
+                    </legend>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                        Bisa dikosongkan jika belum ada foto
+                    </span>
+                </div>
+                <p class="text-sm text-gray-500 mb-4">
+                    Bagian foto bersifat opsional. Anda dapat langsung menyimpan BAST tanpa foto, atau mengunggah foto Before & After jika sudah tersedia.
+                </p>
 
                 <div id="documentation-rows" class="space-y-6">
                     <div class="doc-row grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50 p-4 rounded border relative">
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">FOTO BEFORE</label>
-                            <input type="file" name="before_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" onchange="previewImageDynamic(this)">
+                            <label class="block text-sm font-bold text-gray-700 mb-1">
+                                FOTO BEFORE <span class="text-xs font-normal text-gray-500">(Opsional)</span>
+                            </label>
+                            <input type="file" name="before_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" onchange="previewImageDynamic(this)">
                             <img class="mt-2 h-32 object-cover rounded hidden preview-img">
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">FOTO AFTER</label>
-                            <input type="file" name="after_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-green-50 file:text-green-700 hover:file:bg-green-100" onchange="previewImageDynamic(this)">
+                            <label class="block text-sm font-bold text-gray-700 mb-1">
+                                FOTO AFTER <span class="text-xs font-normal text-gray-500">(Opsional)</span>
+                            </label>
+                            <input type="file" name="after_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-green-50 file:text-green-700 hover:file:bg-green-100 cursor-pointer" onchange="previewImageDynamic(this)">
                             <img class="mt-2 h-32 object-cover rounded hidden preview-img">
                         </div>
-                        <button type="button" class="absolute top-2 right-2 text-red-500 hover:text-red-700 remove-row-btn" title="Hapus Baris">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        <button type="button" class="absolute top-2 right-2 text-red-500 hover:text-red-700 remove-row-btn p-1 rounded-md hover:bg-red-50 transition" title="Hapus Baris">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                         </button>
                     </div>
                 </div>
 
-                <div class="mt-4">
-                    <button type="button" id="add-row-btn" class="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded hover:bg-gray-300 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+                <div class="mt-4 flex items-center gap-3">
+                    <button type="button" id="add-row-btn" class="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-xl hover:bg-gray-300 flex items-center gap-2 text-sm transition cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" /></svg>
                         Tambah Baris Foto
                     </button>
                 </div>
             </fieldset>
 
-            <div class="mt-12 text-center print:hidden">
-                <button type="submit" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 hover:shadow-xl transition transform hover:-translate-y-1">
-                    Simpan & Buat Dokumen BAST
+            <div class="mt-12 text-center print:hidden flex flex-col items-center justify-center gap-2">
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-10 rounded-full shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40 transition transform hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer text-base">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                    <span>Simpan & Buat Dokumen BAST</span>
                 </button>
+                <p class="text-xs text-gray-400">
+                    Dokumen BAST dapat langsung disimpan tanpa perlu mengunggah foto.
+                </p>
             </div>
 
         </form>
@@ -230,17 +247,21 @@
 <template id="doc-row-template">
     <div class="doc-row grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50 p-4 rounded border relative mt-4">
         <div>
-            <label class="block text-sm font-bold text-gray-700 mb-1">FOTO BEFORE</label>
-            <input type="file" name="before_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" onchange="previewImageDynamic(this)">
+            <label class="block text-sm font-bold text-gray-700 mb-1">
+                FOTO BEFORE <span class="text-xs font-normal text-gray-500">(Opsional)</span>
+            </label>
+            <input type="file" name="before_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" onchange="previewImageDynamic(this)">
             <img class="mt-2 h-32 object-cover rounded hidden preview-img">
         </div>
         <div>
-            <label class="block text-sm font-bold text-gray-700 mb-1">FOTO AFTER</label>
-            <input type="file" name="after_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-green-50 file:text-green-700 hover:file:bg-green-100" onchange="previewImageDynamic(this)">
+            <label class="block text-sm font-bold text-gray-700 mb-1">
+                FOTO AFTER <span class="text-xs font-normal text-gray-500">(Opsional)</span>
+            </label>
+            <input type="file" name="after_images[]" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-green-50 file:text-green-700 hover:file:bg-green-100 cursor-pointer" onchange="previewImageDynamic(this)">
             <img class="mt-2 h-32 object-cover rounded hidden preview-img">
         </div>
-        <button type="button" class="absolute top-2 right-2 text-red-500 hover:text-red-700 remove-row-btn" title="Hapus Baris">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        <button type="button" class="absolute top-2 right-2 text-red-500 hover:text-red-700 remove-row-btn p-1 rounded-md hover:bg-red-50 transition" title="Hapus Baris">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
     </div>
 </template>
@@ -270,11 +291,7 @@
 
         container.addEventListener('click', function(e) {
             if (e.target.closest('.remove-row-btn')) {
-                if (container.querySelectorAll('.doc-row').length > 1) {
-                    e.target.closest('.doc-row').remove();
-                } else {
-                    alert("Minimal harus ada satu baris dokumentasi.");
-                }
+                e.target.closest('.doc-row').remove();
             }
         });
 

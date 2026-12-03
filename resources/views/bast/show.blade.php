@@ -153,7 +153,12 @@ $tahun = $date->format('Y');
             </div>
         </div>
 
-        <!-- HALAMAN BARU: LAMPIRAN FOTO -->
+        <!-- LAMPIRAN FOTO (HANYA DITAMPILKAN JIKA ADA FOTO) -->
+        @php
+            $hasDocumentation = (isset($beforeImages) && count($beforeImages) > 0) || (isset($afterImages) && count($afterImages) > 0);
+        @endphp
+
+        @if($hasDocumentation)
         <div class="page-break"></div>
 
         <div class="mt-8">
@@ -193,6 +198,11 @@ $tahun = $date->format('Y');
                 </div>
             </div>
         </div>
+        @else
+        <div class="mt-12 p-4 bg-slate-50 border border-dashed border-slate-300 rounded-xl text-center text-sm text-slate-500 print:hidden">
+            <span>ℹ️ Dokumen BAST ini dibuat tanpa lampiran foto dokumentasi Before & After.</span>
+        </div>
+        @endif
 
     </div>
 </div>

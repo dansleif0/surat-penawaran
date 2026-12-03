@@ -189,7 +189,12 @@
             </div>
         </div>
 
-        {{-- 5. LAMPIRAN FOTO (HALAMAN BARU) --}}
+        {{-- 5. LAMPIRAN FOTO (HALAMAN BARU - HANYA DITAMPILKAN JIKA ADA FOTO) --}}
+        @php
+            $hasDocumentation = (isset($beforeImages) && count($beforeImages) > 0) || (isset($afterImages) && count($afterImages) > 0);
+        @endphp
+
+        @if($hasDocumentation)
         <div class="page-break"></div>
 
         <div class="mt-8 sans">
@@ -223,6 +228,7 @@
                 </div>
             </div>
         </div>
+        @endif
 
     </div>
 

@@ -47,39 +47,46 @@ class BastController extends Controller
             return redirect()->route('histori.index')->with('error', 'Fitur BAST hanya tersedia untuk penawaran jenis proyek.');
         }
 
-        // 1. Validasi Input
-        $request->validate([
-            'no_surat' => 'required|string',
-            'pihak_pertama_nama' => 'required|string',
-            'pihak_pertama_jabatan' => 'required|string',
-            'pihak_kedua_nama' => 'required|string',
-            'pihak_kedua_jabatan' => 'nullable|string',
-            'pihak_kedua_perusahaan' => 'nullable|string',
-            'pihak_kedua_alamat' => 'required|string',
-            'deskripsi_pekerjaan' => 'required|string',
-            'before_images' => 'required|array|min:1',
-            'before_images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
-            'after_images' => 'required|array|min:1',
-            'after_images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
-        ]);
+        // Filter file kosong / tidak valid agar upload foto Before & After bersifat opsional
+        $beforeFiles = array_values(array_filter($request->file('before_images') ?? [], fn($f) => $f instanceof \Illuminate\Http\UploadedFile && $f->isValid()));
+        $afterFiles = array_values(array_filter($request->file('after_images') ?? [], fn($f) => $f instanceof \Illuminate\Http\UploadedFile && $f->isValid()));
 
-        // 2. Proses Upload Gambar Before
+        // 1. Validasi Input (Foto Before & After bersifat Opsional)
+        $validator = \Illuminate\Support\Facades\Validator::make(
+            array_merge($request->all(), [
+                'before_images' => $beforeFiles,
+                'after_images'  => $afterFiles,
+            ]),
+            [
+                'no_surat'               => 'required|string',
+                'pihak_pertama_nama'     => 'required|string',
+                'pihak_pertama_jabatan'  => 'required|string',
+                'pihak_kedua_nama'       => 'required|string',
+                'pihak_kedua_jabatan'    => 'nullable|string',
+                'pihak_kedua_perusahaan' => 'nullable|string',
+                'pihak_kedua_alamat'     => 'required|string',
+                'deskripsi_pekerjaan'    => 'required|string',
+                'before_images'          => 'nullable|array',
+                'before_images.*'        => 'image|mimes:jpeg,png,jpg|max:2048',
+                'after_images'           => 'nullable|array',
+                'after_images.*'         => 'image|mimes:jpeg,png,jpg|max:2048',
+            ]
+        );
+
+        $validator->validate();
+
+        // 2. Proses Upload Gambar Before (Opsional)
         $beforePaths = [];
-        if($request->hasFile('before_images')) {
-            foreach($request->file('before_images') as $file) {
-                // Simpan di folder public/bast-images
-                $path = $file->store('bast-images', 'public');
-                $beforePaths[] = $path;
-            }
+        foreach ($beforeFiles as $file) {
+            $path = $file->store('bast-images', 'public');
+            $beforePaths[] = $path;
         }
 
-        // 3. Proses Upload Gambar After
+        // 3. Proses Upload Gambar After (Opsional)
         $afterPaths = [];
-        if($request->hasFile('after_images')) {
-            foreach($request->file('after_images') as $file) {
-                $path = $file->store('bast-images', 'public');
-                $afterPaths[] = $path;
-            }
+        foreach ($afterFiles as $file) {
+            $path = $file->store('bast-images', 'public');
+            $afterPaths[] = $path;
         }
 
         // 4. Simpan ke Database
@@ -97,9 +104,9 @@ class BastController extends Controller
             'pihak_kedua_alamat' => $request->pihak_kedua_alamat,
             'deskripsi_pekerjaan' => $request->deskripsi_pekerjaan,
 
-            // PENTING: Nama kolom harus konsisten (menggunakan _image_path sesuai store)
-            'before_image_path' => json_encode($beforePaths),
-            'after_image_path' => json_encode($afterPaths),
+            // Simpan JSON jika ada foto, atau null jika foto tidak diunggah
+            'before_image_path' => !empty($beforePaths) ? json_encode($beforePaths) : null,
+            'after_image_path' => !empty($afterPaths) ? json_encode($afterPaths) : null,
         ]);
 
         return redirect()->route('bast.index')->with('success', 'BAST berhasil disimpan!');

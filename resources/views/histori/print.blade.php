@@ -74,6 +74,36 @@
             }
         }
 
+        *, *::before, *::after {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+
+        /* Fallback solid color agar teks putih selalu terbaca di semua browser / hosting */
+        .bg-slate-800,
+        thead.bg-slate-800,
+        thead.bg-slate-800 tr,
+        thead.bg-slate-800 th,
+        .bg-gray-800,
+        thead.bg-gray-800,
+        thead.bg-gray-800 tr,
+        thead.bg-gray-800 th {
+            background-color: #1e293b !important;
+            background: #1e293b !important;
+            color: #ffffff !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        #grand-total-block .bg-slate-800 {
+            background-color: #1e293b !important;
+            background: #1e293b !important;
+            color: #ffffff !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
         /* Gaya Tampilan di Browser (Preview Mode) */
         body {
             background-color: #f4f4f4;
@@ -208,15 +238,15 @@
                         @if($exteriorItems->isNotEmpty())
                         <div class="mb-6 page-break-inside-avoid">
                             <div class="flex items-center gap-2 mb-2.5">
-                                <span class="w-1.5 h-3.5 bg-slate-800 rounded-xs inline-block"></span>
+                                <span class="w-1.5 h-3.5 bg-slate-800 rounded-xs inline-block" style="background-color: #1e293b !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;"></span>
                                 <h4 class="font-bold text-slate-800 uppercase tracking-wider text-xs">Pekerjaan Exterior</h4>
                             </div>
                             <div class="overflow-hidden rounded-lg border border-slate-300 shadow-xs">
                                 <table class="w-full text-left border-collapse">
-                                    <thead class="bg-slate-800 text-white">
-                                        <tr>
-                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider w-[70%] align-middle">Area Pekerjaan</th>
-                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right w-[30%] whitespace-nowrap align-middle">Total</th>
+                                    <thead class="bg-slate-800 text-white" style="background-color: #1e293b !important; color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+                                        <tr style="background-color: #1e293b !important;">
+                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider w-[70%] align-middle" style="background-color: #1e293b !important; color: #ffffff !important;">Area Pekerjaan</th>
+                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right w-[30%] whitespace-nowrap align-middle" style="background-color: #1e293b !important; color: #ffffff !important;">Total</th>
                                         </tr>
                                     </thead>
                                     <tbody class="bg-white">
@@ -242,15 +272,15 @@
                         @if($interiorItems->isNotEmpty())
                         <div class="mb-6 page-break-inside-avoid">
                             <div class="flex items-center gap-2 mb-2.5">
-                                <span class="w-1.5 h-3.5 bg-slate-800 rounded-xs inline-block"></span>
+                                <span class="w-1.5 h-3.5 bg-slate-800 rounded-xs inline-block" style="background-color: #1e293b !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;"></span>
                                 <h4 class="font-bold text-slate-800 uppercase tracking-wider text-xs">Pekerjaan Interior</h4>
                             </div>
                             <div class="overflow-hidden rounded-lg border border-slate-300 shadow-xs">
                                 <table class="w-full text-left border-collapse">
-                                    <thead class="bg-slate-800 text-white">
-                                        <tr>
-                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider w-[70%] align-middle">Area Pekerjaan</th>
-                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right w-[30%] whitespace-nowrap align-middle">Total</th>
+                                    <thead class="bg-slate-800 text-white" style="background-color: #1e293b !important; color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+                                        <tr style="background-color: #1e293b !important;">
+                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider w-[70%] align-middle" style="background-color: #1e293b !important; color: #ffffff !important;">Area Pekerjaan</th>
+                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right w-[30%] whitespace-nowrap align-middle" style="background-color: #1e293b !important; color: #ffffff !important;">Total</th>
                                         </tr>
                                     </thead>
                                     <tbody class="bg-white">
@@ -281,10 +311,10 @@
                         <div class="mb-6 page-break-inside-avoid">
                             <div class="overflow-hidden rounded-lg border border-slate-300 shadow-xs">
                                 <table class="w-full text-left border-collapse">
-                                    <thead class="bg-slate-800 text-white">
-                                        <tr>
-                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider w-[70%] align-middle">Area Pekerjaan</th>
-                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right w-[30%] whitespace-nowrap align-middle">Total</th>
+                                    <thead class="bg-slate-800 text-white" style="background-color: #1e293b !important; color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+                                        <tr style="background-color: #1e293b !important;">
+                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider w-[70%] align-middle" style="background-color: #1e293b !important; color: #ffffff !important;">Area Pekerjaan</th>
+                                            <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right w-[30%] whitespace-nowrap align-middle" style="background-color: #1e293b !important; color: #ffffff !important;">Total</th>
                                         </tr>
                                     </thead>
                                     <tbody class="bg-white">
@@ -473,17 +503,17 @@
                 @if($offer->jasaItems->isNotEmpty())
                 <div class="mb-6 page-break-inside-avoid">
                     <div class="flex items-center gap-2 mb-2.5">
-                        <span class="w-1.5 h-3.5 bg-slate-800 rounded-xs inline-block"></span>
+                        <span class="w-1.5 h-3.5 bg-slate-800 rounded-xs inline-block" style="background-color: #1e293b !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;"></span>
                         <h4 class="font-bold text-slate-800 uppercase tracking-wider text-xs">Pengerjaan Tambahan</h4>
                     </div>
                     <div class="overflow-hidden rounded-lg border border-slate-300 shadow-xs">
                         <table class="w-full text-left border-collapse">
-                            <thead class="bg-slate-800 text-white">
-                                <tr>
-                                    <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider align-middle w-[50%]" colspan="3">Deskripsi Pengerjaan</th>
-                                    <th class="py-2.5 px-3 font-semibold uppercase text-xs tracking-wider text-right align-middle w-[15%]">Vol / Sat</th>
-                                    <th class="py-2.5 px-3 font-semibold uppercase text-xs tracking-wider text-right align-middle w-[15%]">Harga Satuan</th>
-                                    <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right align-middle w-[20%]">Total</th>
+                            <thead class="bg-slate-800 text-white" style="background-color: #1e293b !important; color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+                                <tr style="background-color: #1e293b !important;">
+                                    <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider align-middle w-[50%]" colspan="3" style="background-color: #1e293b !important; color: #ffffff !important;">Deskripsi Pengerjaan</th>
+                                    <th class="py-2.5 px-3 font-semibold uppercase text-xs tracking-wider text-right align-middle w-[15%]" style="background-color: #1e293b !important; color: #ffffff !important;">Vol / Sat</th>
+                                    <th class="py-2.5 px-3 font-semibold uppercase text-xs tracking-wider text-right align-middle w-[15%]" style="background-color: #1e293b !important; color: #ffffff !important;">Harga Satuan</th>
+                                    <th class="py-2.5 px-4 font-semibold uppercase text-xs tracking-wider text-right align-middle w-[20%]" style="background-color: #1e293b !important; color: #ffffff !important;">Total</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200 bg-white">
@@ -530,11 +560,11 @@
         @if($showTotal)
         <section class="mt-4 flex justify-end sans" id="grand-total-block">
             <div class="w-full md:w-6/12">
-                <div class="flex justify-between items-center bg-slate-800 text-white p-3.5 rounded-lg shadow-sm">
-                    <span class="text-base font-bold uppercase tracking-wider">Grand Total</span>
-                    <span class="text-xl font-black whitespace-nowrap flex items-baseline gap-1.5">
-                        <span class="text-sm font-semibold text-slate-400">Rp</span>
-                        <span>{{ number_format($offer->total_keseluruhan, 0, ',', '.') }}</span>
+                <div class="flex justify-between items-center bg-slate-800 text-white p-3.5 rounded-lg shadow-sm" style="background-color: #1e293b !important; color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+                    <span class="text-base font-bold uppercase tracking-wider" style="color: #ffffff !important;">Grand Total</span>
+                    <span class="text-xl font-black whitespace-nowrap flex items-baseline gap-1.5" style="color: #ffffff !important;">
+                        <span class="text-sm font-semibold text-slate-400" style="color: #94a3b8 !important;">Rp</span>
+                        <span style="color: #ffffff !important;">{{ number_format($offer->total_keseluruhan, 0, ',', '.') }}</span>
                     </span>
                 </div>
             </div>

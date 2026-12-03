@@ -62,6 +62,16 @@ class Offer extends Model
         return $this->hasOne(Invoice::class);
     }
 
+    public function bast()
+    {
+        return $this->hasOne(Bast::class);
+    }
+
+    public function basts()
+    {
+        return $this->hasMany(Bast::class);
+    }
+
     public function getStatusAttribute(): string
     {
         $hasInvoice = isset($this->invoices_exists)

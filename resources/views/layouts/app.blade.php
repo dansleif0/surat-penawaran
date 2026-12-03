@@ -225,7 +225,7 @@
                     </a>
 
                     {{-- Histori Rekapan Proyek untuk Staff Gudang --}}
-                    @if(Auth::user()->role === 'staff_gudang')
+                    @if(Auth::check() && Auth::user()->role === 'staff_gudang')
                         @php
                             $registeredProductNames = \App\Models\Product::pluck('nama_produk')->unique()->filter()->values()->toArray();
                             $sidebarRecapWaitingCount = \App\Models\Recap::where(function($q) {
