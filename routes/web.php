@@ -10,6 +10,7 @@ use App\Http\Controllers\BastController;
 use App\Http\Controllers\SkpController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RecapController;
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,9 +44,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware(['auth'])->group(function () {
 
     // --- DASHBOARD (Dapat Diakses Semua Aktor: Admin, Staff Gudang, Driver) ---
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // --- INVOICE (Histori & Lihat/Cetak dapat diakses oleh semua aktor) ---
     Route::prefix('invoice')->name('invoice.')->group(function () {

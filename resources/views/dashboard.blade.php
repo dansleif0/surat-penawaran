@@ -3,14 +3,15 @@
 @section('content')
 <div class="min-h-screen bg-gray-100 font-sans">
 
-    <div class="relative bg-gray-900 pb-40 pt-16 px-6 rounded-b-[50px] shadow-2xl overflow-hidden">
+    <div class="relative pb-40 pt-8 md:pt-14 px-6 rounded-b-[50px] shadow-2xl overflow-hidden" style="background-color: #021e45;">
 
-        <div class="absolute inset-0 z-0">
-            <img src="{{ asset('images/toko-jotun.jpg') }}" alt="Background Toko" class="w-full h-full object-cover opacity-50 blur-[2px]">
-            <div class="absolute inset-0 bg-gradient-to-b from-gray-900/90 via-gray-900/70 to-gray-900/95"></div>
+        <div class="absolute inset-0 z-0 pb-20 md:pb-24 flex items-start lg:items-center justify-center pt-1 lg:pt-0 pointer-events-none">
+            <img src="{{ asset('images/bg-jotun.jpg') }}"
+                 alt="Background Jotun"
+                 class="h-44 sm:h-48 lg:h-64 xl:h-80 w-auto object-contain select-none">
         </div>
 
-        <div class="relative z-10 container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center text-white">
+        <div class="relative z-10 container mx-auto max-w-6xl pt-28 sm:pt-32 lg:pt-0 flex flex-col md:flex-row justify-between items-center text-white">
 
             <div class="flex items-center space-x-6 mb-6 md:mb-0">
                 <div class="h-20 w-20 rounded-full border-4 border-white/20 p-1 shadow-xl bg-white/10 backdrop-blur-sm flex items-center justify-center">
@@ -175,6 +176,58 @@
             </div>
         @endif
 
+        {{-- GRAFIK BULANAN PENAWARAN JASA VS PRODUK (KHUSUS ADMIN) --}}
+        @if(Auth::check() && Auth::user()->role === 'admin')
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-gray-100">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <h3 class="text-lg font-extrabold text-gray-800">Grafik Bulanan Penawaran (Jasa vs Produk)</h3>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                            {{ $selectedMonthLabel }}
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Perbandingan jumlah surat penawaran Jasa/Proyek dan Produk per hari pada bulan terpilih.</p>
+                    <div class="flex flex-wrap items-center gap-3 mt-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50/80 border border-blue-100 text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+                            <span class="font-semibold text-gray-700">Penawaran Jasa:</span>
+                            <span class="font-extrabold text-blue-700">{{ $totalJasaBulan }}</span>
+                            <span class="text-gray-400">|</span>
+                            <span class="font-semibold text-gray-600">Rp {{ number_format($nominalJasaBulan, 0, ',', '.') }}</span>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50/80 border border-emerald-100 text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                            <span class="font-semibold text-gray-700">Penawaran Produk:</span>
+                            <span class="font-extrabold text-emerald-700">{{ $totalProdukBulan }}</span>
+                            <span class="text-gray-400">|</span>
+                            <span class="font-semibold text-gray-600">Rp {{ number_format($nominalProdukBulan, 0, ',', '.') }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Filter Bulan --}}
+                <form action="{{ route('dashboard') }}" method="GET" class="flex flex-col items-start gap-2 shrink-0">
+                    <label for="bulan" class="block text-xs font-medium text-gray-500">Bulan</label>
+                    <input type="month"
+                           name="bulan"
+                           id="bulan"
+                           value="{{ $selectedMonth }}"
+                           class="w-full sm:w-56 border border-gray-300 rounded-xl px-3.5 py-2 text-sm text-gray-700 bg-white focus:ring-2 focus:ring-[#123668] focus:border-[#123668] transition-colors">
+                    <button type="submit"
+                            style="background-color: #123668; color: #ffffff;"
+                            class="px-5 py-2 rounded-xl text-xs font-bold shadow-sm hover:opacity-90 transition cursor-pointer">
+                        Tampilkan
+                    </button>
+                </form>
+            </div>
+
+            <div class="relative w-full h-72 md:h-80">
+                <canvas id="offerMonthlyChart"></canvas>
+            </div>
+        </div>
+        @endif
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
             @if(Auth::check() && Auth::user()->role === 'admin')
@@ -284,4 +337,137 @@
 
     </div>
 </div>
+
+@if(Auth::check() && Auth::user()->role === 'admin')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const canvas = document.getElementById('offerMonthlyChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        const labels = @json($chartLabels);
+        const jasaCounts = @json($chartJasaCounts);
+        const produkCounts = @json($chartProdukCounts);
+        const jasaNominals = @json($chartJasaNominals);
+        const produkNominals = @json($chartProdukNominals);
+        const monthLabel = @json($selectedMonthLabel);
+
+        const formatRupiah = (angka) => 'Rp ' + new Intl.NumberFormat('id-ID').format(angka || 0);
+
+        new Chart(canvas.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Penawaran Jasa / Proyek',
+                        data: jasaCounts,
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.10)',
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3.5,
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: '#2563eb',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 1.5
+                    },
+                    {
+                        label: 'Penawaran Produk',
+                        data: produkCounts,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.10)',
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3.5,
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 1.5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            padding: 16,
+                            font: {
+                                size: 12,
+                                weight: '600'
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        padding: 12,
+                        cornerRadius: 10,
+                        titleFont: { size: 12, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        callbacks: {
+                            title: function (items) {
+                                return items.length ? 'Tanggal ' + items[0].label + ' ' + monthLabel : '';
+                            },
+                            label: function (ctx) {
+                                const idx = ctx.dataIndex;
+                                const isJasa = ctx.datasetIndex === 0;
+                                const nominal = isJasa ? jasaNominals[idx] : produkNominals[idx];
+                                return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y + ' penawaran (' + formatRupiah(nominal) + ')';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Tanggal (' + monthLabel + ')',
+                            color: '#64748b',
+                            font: { size: 11, weight: '600' }
+                        },
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#64748b',
+                            font: { size: 11 }
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        suggestedMax: 3,
+                        title: {
+                            display: true,
+                            text: 'Jumlah Penawaran',
+                            color: '#64748b',
+                            font: { size: 11, weight: '600' }
+                        },
+                        ticks: {
+                            stepSize: 1,
+                            precision: 0,
+                            color: '#64748b',
+                            font: { size: 11 }
+                        },
+                        grid: {
+                            color: '#f1f5f9'
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+@endif
 @endsection

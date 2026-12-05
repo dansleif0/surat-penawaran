@@ -61,12 +61,65 @@
                             Reset Filter
                         </a>
                     @endif
-                    <button type="submit" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+                    <button type="submit" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
                         Cari / Apply
                     </button>
                 </div>
             </form>
+
+            {{-- Informasi Jumlah Data yang Ditampilkan --}}
+            <div class="mt-3 pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gray-600">
+                <div class="flex flex-wrap items-center gap-2">
+                    @if($offers->total() > 0)
+                        <span>
+                            Menampilkan <span class="font-bold text-gray-900">{{ $offers->firstItem() }}</span> sampai <span class="font-bold text-gray-900">{{ $offers->lastItem() }}</span> dari <span class="font-bold text-gray-900">{{ $offers->total() }}</span> data penawaran
+                            <span class="text-gray-400">({{ $offers->count() }} data di halaman ini)</span>
+                        </span>
+                    @else
+                        <span>
+                            Menampilkan <span class="font-bold text-gray-900">0</span> data penawaran
+                        </span>
+                    @endif
+
+                    @if(request('search') || request('jenis') || request('status'))
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                            Filter aktif
+                        </span>
+                    @endif
+                </div>
+
+                @if(request('search') || request('jenis') || request('status'))
+                    @php
+                        $statusLabels = [
+                            'finished' => 'Finished',
+                            'in_progress' => 'In Progress',
+                            'expired' => 'Expired',
+                        ];
+                        $jenisLabels = [
+                            'produk' => 'Penawaran Produk',
+                            'proyek' => 'Penawaran Proyek',
+                        ];
+                    @endphp
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        @if(request('search'))
+                            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 border border-gray-200">
+                                Pencarian: <strong class="text-gray-900">"{{ request('search') }}"</strong>
+                            </span>
+                        @endif
+                        @if(request('status'))
+                            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 border border-gray-200">
+                                Status: <strong class="text-gray-900">{{ $statusLabels[request('status')] ?? request('status') }}</strong>
+                            </span>
+                        @endif
+                        @if(request('jenis'))
+                            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 border border-gray-200">
+                                Jenis: <strong class="text-gray-900">{{ $jenisLabels[request('jenis')] ?? request('jenis') }}</strong>
+                            </span>
+                        @endif
+                    </div>
+                @endif
+            </div>
         </div>
 
         @if (session('success'))
@@ -231,7 +284,13 @@
         </div>
 
         <div class="mt-6 pb-12">
-            {{ $offers->appends(request()->query())->links() }}
+            @if($offers->hasPages())
+                {{ $offers->appends(request()->query())->links() }}
+            @elseif($offers->total() > 0)
+                <div class="text-sm text-gray-700">
+                    Showing <span class="font-medium">{{ $offers->firstItem() }}</span> to <span class="font-medium">{{ $offers->lastItem() }}</span> of <span class="font-medium">{{ $offers->total() }}</span> results
+                </div>
+            @endif
         </div>
     </div>
 </div>
