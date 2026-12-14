@@ -237,7 +237,7 @@
                     <span class="text-xs text-blue-500 font-semibold bg-blue-100 px-2 py-1 rounded-md">Live Update</span>
                 </div>
                 <div class="divide-y divide-gray-100">
-                    @foreach(\App\Models\Offer::latest()->take(4)->get() as $offer)
+                    @foreach(\App\Models\Offer::orderByRaw('COALESCE(edited_at, created_at) DESC, id DESC')->take(4)->get() as $offer)
                     <div class="px-6 py-4 flex items-center justify-between">
                         <div class="flex items-center">
                             <div class="h-10 w-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs mr-3">
@@ -245,7 +245,14 @@
                             </div>
                             <div>
                                 <p class="text-sm font-bold text-gray-800">{{ $offer->nama_klien }}</p>
-                                <p class="text-xs text-gray-500">{{ $offer->created_at->format('d M Y') }}</p>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    <p class="text-xs text-gray-500">{{ $offer->created_at->format('d M Y') }}</p>
+                                    @if($offer->edited_at)
+                                        <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                            ✏️ Diedit {{ \Carbon\Carbon::parse($offer->edited_at)->format('d M Y') }}
+                                        </span>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <div class="text-right">
@@ -305,7 +312,7 @@
                     <span class="text-xs text-emerald-500 font-semibold bg-emerald-100 px-2 py-1 rounded-md">Live Update</span>
                 </div>
                 <div class="divide-y divide-gray-100">
-                    @foreach(\App\Models\Invoice::latest()->take(4)->get() as $invoice)
+                    @foreach(\App\Models\Invoice::orderByRaw('COALESCE(edited_at, created_at) DESC, id DESC')->take(4)->get() as $invoice)
                     <div class="px-6 py-4 flex items-center justify-between">
                         <div class="flex items-center">
                             <div class="h-10 w-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs mr-3">
@@ -313,7 +320,14 @@
                             </div>
                             <div>
                                 <p class="text-sm font-bold text-gray-800">{{ $invoice->nama_klien }}</p>
-                                <p class="text-xs text-gray-500">{{ $invoice->no_invoice }}</p>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    <p class="text-xs text-gray-500">{{ $invoice->no_invoice }}</p>
+                                    @if($invoice->edited_at)
+                                        <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                            ✏️ Diedit {{ \Carbon\Carbon::parse($invoice->edited_at)->format('d M Y') }}
+                                        </span>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <div class="text-right">

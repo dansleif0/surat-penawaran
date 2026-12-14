@@ -10,6 +10,10 @@ class Invoice extends Model
     use HasFactory;
     protected $guarded = []; // Izinkan semua kolom diisi
 
+    protected $casts = [
+        'edited_at' => 'datetime',
+    ];
+
     // Accessor jenis invoice: 'produk' atau 'proyek'
     public function getJenisAttribute()
     {

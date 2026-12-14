@@ -151,6 +151,7 @@ class ProductOfferController extends Controller
                 'pisah_kriteria_total'  => $request->has('pisah_kriteria_total'),
                 'hilangkan_grand_total' => $request->has('hilangkan_grand_total'),
                 'diskon_global'         => $request->diskon_global ?? 0,
+                'edited_at'             => now(),
                 // total_keseluruhan dihitung ulang di bawah
             ]);
 

@@ -46,7 +46,10 @@ class OfferController extends Controller
             }
         }
 
-        $offers = $query->with(['items', 'jasaItems', 'invoices:id,offer_id,no_invoice'])->withExists('invoices')->latest()->paginate(15);
+        $offers = $query->with(['items', 'jasaItems', 'invoices:id,offer_id,no_invoice'])
+            ->withExists('invoices')
+            ->orderByRaw('COALESCE(edited_at, created_at) DESC, id DESC')
+            ->paginate(15);
         return view('histori.index', compact('offers', 'search', 'jenis', 'status'));
     }
 
@@ -184,6 +187,7 @@ class OfferController extends Controller
                 $targetOffer = Offer::create($data);
                 $message = 'Data berhasil disalin sebagai Penawaran Baru!';
             } else {
+                $data['edited_at'] = now();
                 $offer->update($data);
                 $targetOffer = $offer;
                 $targetOffer->items()->delete();

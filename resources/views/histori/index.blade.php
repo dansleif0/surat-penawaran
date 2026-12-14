@@ -209,7 +209,14 @@
                         </td>
 
                         {{-- TANGGAL --}}
-                        <td class="px-6 py-4 whitespace-nowrap text-gray-500">{{ $offer->created_at->format('d M Y') }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-gray-500">
+                            <div>{{ $offer->created_at->format('d M Y') }}</div>
+                            @if($offer->edited_at)
+                                <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200" title="Terakhir diedit pada {{ \Carbon\Carbon::parse($offer->edited_at)->format('d M Y H:i') }}">
+                                    ✏️ Diedit {{ \Carbon\Carbon::parse($offer->edited_at)->format('d M Y') }}
+                                </span>
+                            @endif
+                        </td>
 
                         {{-- NO SURAT --}}
                         <td class="px-6 py-4 font-medium whitespace-nowrap">

@@ -268,6 +268,11 @@
                             <td class="py-4 px-4 align-top">
                                 <span class="text-xs font-bold text-slate-800 block whitespace-nowrap">{{ $tglTampil }}</span>
                                 <span class="text-[10px] text-slate-400 font-medium block mt-0.5">ID Rekap #{{ $recap->id }}</span>
+                                @if($recap->edited_at)
+                                    <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" title="Terakhir diedit pada {{ \Carbon\Carbon::parse($recap->edited_at)->format('d M Y H:i') }}">
+                                        ✏️ Diedit {{ \Carbon\Carbon::parse($recap->edited_at)->format('d M Y') }}
+                                    </span>
+                                @endif
                             </td>
 
                             {{-- 2. Proyek & Klien --}}

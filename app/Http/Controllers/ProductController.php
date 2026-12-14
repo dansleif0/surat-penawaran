@@ -60,8 +60,20 @@ class ProductController extends Controller
                 'hasil_akhir' => $first->hasil_akhir,
                 'harga'       => $first->harga,
                 'stok'        => $variants->sum('stok'),
+                'edited_at'   => $variants->max('edited_at'),
                 'variants'    => $variants,
             ];
+        })->sort(function ($a, $b) {
+            if ($a->edited_at && $b->edited_at) {
+                return $b->edited_at <=> $a->edited_at;
+            }
+            if ($a->edited_at) {
+                return -1;
+            }
+            if ($b->edited_at) {
+                return 1;
+            }
+            return strcasecmp($a->nama_produk, $b->nama_produk);
         })->values();
 
         // Opsi unik dari DB untuk Dropdown Filter
@@ -224,6 +236,7 @@ class ProductController extends Controller
                         'ukuran'      => $uTrim,
                         'stok'        => $stok,
                         'harga'       => !empty($v['harga']) ? (int)$v['harga'] : (int)$request->harga,
+                        'edited_at'   => now(),
                     ]);
                 }
             } else {
@@ -236,6 +249,7 @@ class ProductController extends Controller
                     'ukuran'      => null,
                     'stok'        => $stok,
                     'harga'       => (int)$request->harga,
+                    'edited_at'   => now(),
                 ]);
             }
         });

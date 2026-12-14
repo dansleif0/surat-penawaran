@@ -61,10 +61,10 @@ class InvoiceController extends Controller
 
         // Untuk non-admin (Driver & Staff Gudang): invoice ber-flag persiapan muncul paling atas
         if (!$isAdmin) {
-            $query->orderByRaw('is_persiapan DESC, persiapan_at DESC, created_at DESC');
+            $query->orderByRaw('is_persiapan DESC, persiapan_at DESC, COALESCE(edited_at, created_at) DESC, id DESC');
             $invoices = $query->paginate(15);
         } else {
-            $invoices = $query->latest()->paginate(15);
+            $invoices = $query->orderByRaw('COALESCE(edited_at, created_at) DESC, id DESC')->paginate(15);
         }
 
         // Hitung total invoice yang belum dikonfirmasi (untuk badge notifikasi)
@@ -174,6 +174,7 @@ class InvoiceController extends Controller
             'grand_total' => $grand_total,
             'total_dp' => $total_dp,
             'sisa_pembayaran' => $sisa_pembayaran,
+            'edited_at' => now(),
         ]);
 
         // 2. Simpan data ke tabel 'invoice_additions'
@@ -299,6 +300,7 @@ class InvoiceController extends Controller
                 'grand_total' => $grandTotal,
                 'total_dp' => $totalDp,
                 'sisa_pembayaran' => $sisaPembayaran,
+                'edited_at' => now(),
             ]);
 
             // 2. Update Merged Items
@@ -384,6 +386,7 @@ class InvoiceController extends Controller
             'grand_total' => $grand_total,
             'total_dp' => $total_dp,
             'sisa_pembayaran' => $sisa_pembayaran,
+            'edited_at' => now(),
         ]);
 
         // 2. Hapus data lama dan simpan data baru ke 'invoice_additions'

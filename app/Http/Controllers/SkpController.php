@@ -172,6 +172,7 @@ class SkpController extends Controller
             'nilai_pekerjaan' => $request->nilai_pekerjaan,
             'diskon' => $request->diskon ?? 0,
             'termin_pembayaran' => $terminPembayaran,
+            'edited_at' => now(),
         ]);
 
         return redirect()->route('skp.index')->with('success', 'SKP berhasil diperbarui!');
@@ -189,7 +190,7 @@ class SkpController extends Controller
                 ->orWhere('judul_pekerjaan', 'like', '%' . $search . '%');
         }
 
-        $skps = $query->latest()->paginate(15);
+        $skps = $query->orderByRaw('COALESCE(edited_at, created_at) DESC, id DESC')->paginate(15);
         return view('skp.index', ['skps' => $skps, 'search' => $search]);
     }
 

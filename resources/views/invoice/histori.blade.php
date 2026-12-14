@@ -237,6 +237,11 @@
                         <td class="px-6 py-4 whitespace-nowrap">
                             <div class="flex flex-col gap-1">
                                 <span>{{ $invoice->created_at->format('d M Y') }}</span>
+                                @if($invoice->edited_at)
+                                    <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full w-fit border border-amber-200" title="Terakhir diedit pada {{ \Carbon\Carbon::parse($invoice->edited_at)->format('d M Y H:i') }}">
+                                        ✏️ Diedit {{ \Carbon\Carbon::parse($invoice->edited_at)->format('d M Y') }}
+                                    </span>
+                                @endif
                                 {{-- Badge PERSIAPKAN untuk non-admin --}}
                                 @if($isPersiapan && Auth::check() && Auth::user()->role !== 'admin')
                                     <span class="inline-flex items-center gap-1 bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full w-fit animate-bounce-short">

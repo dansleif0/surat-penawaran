@@ -18,6 +18,7 @@ class Skp extends Model
         'tanggal_surat' => 'date',
         'tanggal_mulai' => 'date',
         'tanggal_selesai' => 'date',
+        'edited_at' => 'datetime',
     ];
 
     public function offer()

@@ -142,7 +142,12 @@
                         <tr class="bg-white hover:bg-slate-50/70 transition-colors">
                             {{-- 1. Nama Produk --}}
                             <td class="py-3 px-3.5 font-bold text-gray-900 leading-snug">
-                                {{ $product->nama_produk }}
+                                <div>{{ $product->nama_produk }}</div>
+                                @if(!empty($product->edited_at))
+                                    <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" title="Terakhir diedit pada {{ \Carbon\Carbon::parse($product->edited_at)->format('d M Y H:i') }}">
+                                        ✏️ Diedit {{ \Carbon\Carbon::parse($product->edited_at)->format('d M Y') }}
+                                    </span>
+                                @endif
                             </td>
 
                             {{-- 2. Nama Brand --}}

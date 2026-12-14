@@ -30,6 +30,11 @@ class Offer extends Model
         'tampilkan_detail',
         'jenis_penawaran',
         'total_keseluruhan',
+        'edited_at',
+    ];
+
+    protected $casts = [
+        'edited_at' => 'datetime',
     ];
 
     public function getSatuanAttribute($value)

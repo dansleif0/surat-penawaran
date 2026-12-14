@@ -22,6 +22,11 @@ class Product extends Model
         'harga',
         'stok',
         'ukuran',
+        'edited_at',
+    ];
+
+    protected $casts = [
+        'edited_at' => 'datetime',
     ];
 
     /**

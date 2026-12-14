@@ -15,11 +15,13 @@ class Recap extends Model {
         'status',
         'confirmed_at',
         'confirmed_by',
+        'edited_at',
     ];
 
     protected $casts = [
         'tanggal_keluar' => 'date',
         'confirmed_at' => 'datetime',
+        'edited_at' => 'datetime',
     ];
 
     public function offer() {

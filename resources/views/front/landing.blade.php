@@ -71,11 +71,11 @@
             
             <!-- Brand Logo -->
             <a href="{{ url('/') }}" class="flex items-center gap-3 group">
-                <div class="h-11 w-11 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 p-2 flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200">
-                    <img src="{{ asset('images/logo-app.png') }}" alt="Logo" class="h-full w-full object-contain brightness-0 invert">
+                <div class="flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                    <img src="{{ asset('images/logo-app.png') }}" alt="Logo Penawaran.app" class="h-12 w-auto object-contain drop-shadow-sm">
                 </div>
                 <div class="flex flex-col">
-                    <span class="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors leading-tight">
                         PENAWARAN<span class="text-blue-600">.APP</span>
                     </span>
                     <span class="text-[10px] uppercase font-bold tracking-widest text-slate-600">
@@ -851,8 +851,8 @@
             <!-- Col 1: Brand Info -->
             <div class="md:col-span-2">
                 <div class="flex items-center gap-3 text-white mb-4">
-                    <div class="h-10 w-10 rounded-xl bg-blue-600 p-2 flex items-center justify-center">
-                        <img src="{{ asset('images/logo-app.png') }}" alt="Logo" class="h-full w-full object-contain brightness-0 invert">
+                    <div class="flex items-center justify-center">
+                        <img src="{{ asset('images/logo-app.png') }}" alt="Logo Penawaran.app" class="h-11 w-auto object-contain drop-shadow-md">
                     </div>
                     <span class="text-xl font-extrabold tracking-tight">PENAWARAN<span class="text-blue-500">.APP</span></span>
                 </div>

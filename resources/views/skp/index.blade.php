@@ -84,6 +84,11 @@
                                     </svg>
                                     {{ $skp->tanggal_surat->format('d M Y') }}
                                 </div>
+                                @if($skp->edited_at)
+                                    <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" title="Terakhir diedit pada {{ \Carbon\Carbon::parse($skp->edited_at)->format('d M Y H:i') }}">
+                                        ✏️ Diedit {{ \Carbon\Carbon::parse($skp->edited_at)->format('d M Y') }}
+                                    </span>
+                                @endif
                             </td>
                             <td class="px-6 py-4">
                                 <div class="font-bold text-gray-800">{{ $skp->pihak_satu_nama }}</div>

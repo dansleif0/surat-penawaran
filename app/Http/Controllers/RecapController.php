@@ -49,7 +49,7 @@ class RecapController extends Controller
         $totalMargin = (clone $query)->sum('margin');
         $totalProyek = (clone $query)->count();
 
-        $recaps = $query->latest()->paginate(15)->withQueryString();
+        $recaps = $query->orderByRaw('COALESCE(edited_at, created_at) DESC, id DESC')->paginate(15)->withQueryString();
 
         return view('recap.index', compact(
             'recaps',
@@ -376,6 +376,7 @@ class RecapController extends Controller
             'total_penawaran_klien' => $totalPenawaran,
             'total_pengeluaran' => $totalPengeluaran,
             'margin' => $totalPenawaran - $totalPengeluaran,
+            'edited_at' => now(),
         ]);
 
         // Hapus semua item lama terlebih dahulu (Sinkronisasi Item)
